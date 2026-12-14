@@ -50,6 +50,8 @@ request if ${url} ~= /^https?:\/\/img\.meituan\.net\/\w+\/bizad\/\w+\.(jpg|png)/
 request if ${url} ~= /^https?:\/\/elife\.icbc\.com\.cn\/OFSTNEWBASE\/lifeIndex/i then reject(404)
 response if ${url} ~= /^https?:\/\/elife\.icbc\.com\.cn\/OFSTNEWBASE\/floorinfo\/getStartupMantleFlatingFloor\.do(?:\?.*)?$/ then response.json.jq("(.data[]? | select(.floorId == \"qdp\") | .startupDto) = [] | (.data[]? | select(.floorId == \"JX001\") | .activities) = []")
 [Script]
+#京东
+response if ${url} ~= /^https:\/\/api\.m\.jd\.com\/client\.action\?functionId=(deliverLayer|getTabHomeInfo|myOrderInfo|orderTrackBusiness|personinfoBusiness|start|welcomeHome)/i then script("https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/jingdong/jingdong.js") with enable=${jkds_enable}, tag="京东", timeout=60, requires_body=true
 #12306
 request if ${url} ~= /^https:\/\/mobile\.12306\.cn\/otsmobile\/app\/mgs\/mgw\.htm(?:\?|$)/i then script("https://raw.githubusercontent.com/aisooyeon/apple/main/Script/12306-combined.js") with tag="12306首页去推广"
 request if ${url} ~= /^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList(?:\?|$)/i then script("https://raw.githubusercontent.com/aisooyeon/apple/main/Script/12306-combined.js") with tag="12306广告过滤", requires_body=true
